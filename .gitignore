@@ -1,0 +1,65 @@
+## Ignore arquivos de build
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]og/
+[Ll]ogs/
+
+## Ignore pacotes
+*.nupkg
+*.snupkg
+packages/
+*.nuspec
+*.psmdcp
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Ignore arquivos de publicação
+*.publish.xml
+publish/
+
+## Ignore arquivos do Visual Studio
+.vscode/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Ignore arquivos temporários
+*.tmp
+*.bak
+*.swp
+*.DS_Store
+Thumbs.db
+
+## Ignore arquivos do sistema
+ehthumbs.db
+desktop.ini
+
+## Ignore arquivos de cache
+_ReSharper*/
+*.resharper
+*.DotSettings.user
+.idea/
+
+## Ignore arquivos de testes
+TestResults/
+*.coverage
+*.coveragexml
+*.testsettings
+*.vsmdi
+*.psess
+
+## Ignore arquivos do Rider
+.idea/
+*.sln.iml
+
+## Ignore arquivos do IIS Express
+\.vsconfig
+\.vs/
+.vscode/
+*.launch.json
+/.vs/

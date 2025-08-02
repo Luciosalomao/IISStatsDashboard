@@ -1,0 +1,90 @@
+﻿@model IISStatsDashboard.Models.DashboardStatsViewModel
+
+<h1>Dashboard de Estatísticas do IIS</h1>
+
+<div id="dashboardStats">
+    <h2>Conexões Ativas: <span id="activeConnections">@Model.ActiveConnections</span></h2>
+    <h3>URLs Mais Acessadas</h3>
+    <ul id="mostAccessedUrls">
+        @foreach (var url in Model.MostAccessedUrls)
+        {
+            <li>@url</li>
+        }
+    </ul>
+</div>
+
+<div>
+    <h3>Uso de CPU: <span id="cpuUsage">@Model.CpuUsage</span>%</h3>
+    <h3>Tempo Médio de Resposta: <span id="avgResponseTime">@Model.AverageResponseTime</span> ms</h3>
+    <h3>Conexões Ativas (De Stats): <span id="currentConnections">@Model.CurrentConnections</span></h3>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    // URL para a requisição AJAX
+    var urlGetDashboardStats = '@Url.Action("GetDashboardStats", "Dashboard")';
+
+    // Função que faz a requisição AJAX
+    function atualizarDashboard() {
+        console.log("Requisitando dados...");
+
+        $.ajax({
+            url: urlGetDashboardStats,  // Usando a URL gerada pelo Razor
+            type: 'GET',
+            success: function (data) {
+                console.log("Dados recebidos:", data);
+
+                // Verificando se os dados existem e são válidos
+                if (data &&
+                    data.activeConnections !== undefined &&
+                    data.cpuUsage !== undefined &&
+                    data.averageResponseTime !== undefined &&
+                    data.mostAccessedUrls !== undefined &&
+                    Array.isArray(data.mostAccessedUrls)) {
+
+                    // Atualizando os valores na tela
+                    $('#activeConnections').text(data.activeConnections);
+                    $('#cpuUsage').text(data.cpuUsage);
+                    $('#avgResponseTime').text(data.averageResponseTime);
+                    $('#currentConnections').text(data.currentConnections);
+                    $('#mostAccessedUrls').empty();  // Limpa a lista
+
+                    // Adicionando as URLs mais acessadas
+                    data.mostAccessedUrls.forEach(function(url) {
+                        $('#mostAccessedUrls').append('<li>' + url + '</li>');
+                    });
+                } else {
+                    console.error("A resposta não contém os dados esperados.");
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Erro ao atualizar o dashboard:');
+                console.error("Status:", status);
+                console.error("Erro:", error);
+                console.error("Resposta completa:", xhr.responseText);  // Exibe a resposta de erro
+
+                // Adicionando feedback sobre o código de erro
+                if (xhr.status === 404) {
+                    console.error("A URL do método não foi encontrada (404). Verifique se o método no servidor está correto.");
+                } else if (xhr.status === 500) {
+                    console.error("Erro interno do servidor (500). Verifique o servidor para detalhes.");
+                } else {
+                    console.error("Outro erro: ", xhr.status);
+                }
+            }
+        });
+    }
+
+    // Atualiza o dashboard a cada 1 segundo (1000 ms)
+    setInterval(atualizarDashboard, 1000);  // Atualiza a cada 1 segundo
+
+    // Chama a função uma vez ao carregar a página
+    $(document).ready(function() {
+        atualizarDashboard();  // Chama uma vez para já atualizar logo ao carregar
+    });
+</script>
+
+
+
+
